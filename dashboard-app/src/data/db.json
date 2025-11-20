@@ -1,0 +1,14 @@
+{
+    "users": [
+        {
+            "username": "admin",
+            "password": "password",
+            "name": "Admin User"
+        }
+    ],
+    "stats": {
+        "tasksCompleted": 128,
+        "clientHours": 45.5,
+        "pendingInvoices": 3
+    }
+}
