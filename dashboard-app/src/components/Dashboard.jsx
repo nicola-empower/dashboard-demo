@@ -3,6 +3,21 @@ import StatWidget from './StatWidget';
 import db from '../data/db.json';
 
 const Dashboard = ({ user, onLogout }) => {
+    // --- 1. New Dynamic Data for Recent Activity ---
+    const activities = [
+        { id: 1, title: "Project update released", time: "2 hours ago", status: "Completed" },
+        { id: 2, title: "New Client Invoice", time: "4 hours ago", status: "Pending" },
+        { id: 3, title: "Server Maintenance", time: "1 day ago", status: "Scheduled" }
+    ];
+
+    // --- 2. Helper Function for Status Colours ---
+    const getStatusColor = (status) => {
+        if (status === "Completed") return "bg-green-50 text-green-700";
+        if (status === "Pending") return "bg-orange-50 text-orange-700"; // Changed to orange to match your invoices theme
+        if (status === "Scheduled") return "bg-blue-50 text-blue-700";
+        return "bg-gray-50 text-gray-700";
+    };
+
     const stats = [
         {
             title: 'Tasks Completed',
@@ -90,20 +105,25 @@ const Dashboard = ({ user, onLogout }) => {
                     ))}
                 </div>
 
-                {/* Recent Activity Section Placeholder */}
+                {/* Recent Activity Section - UPGRADED */}
                 <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                     <h2 className="text-lg font-bold text-gray-900 mb-4">Recent Activity</h2>
                     <div className="space-y-4">
-                        {[1, 2, 3].map((i) => (
-                            <div key={i} className="flex items-center justify-between py-3 border-b border-gray-50 last:border-0">
+                        {/* Instead of mapping [1,2,3], we map the actual data objects */}
+                        {activities.map((activity) => (
+                            <div key={activity.id} className="flex items-center justify-between py-3 border-b border-gray-50 last:border-0">
                                 <div className="flex items-center space-x-4">
-                                    <div className="w-2 h-2 rounded-full bg-indigo-500"></div>
+                                    {/* Dynamic dot color: Green if completed, otherwise Indigo */}
+                                    <div className={`w-2 h-2 rounded-full ${activity.status === 'Completed' ? 'bg-green-500' : 'bg-indigo-500'}`}></div>
                                     <div>
-                                        <p className="text-sm font-medium text-gray-900">Project update released</p>
-                                        <p className="text-xs text-gray-500">2 hours ago</p>
+                                        <p className="text-sm font-medium text-gray-900">{activity.title}</p>
+                                        <p className="text-xs text-gray-500">{activity.time}</p>
                                     </div>
                                 </div>
-                                <span className="text-xs font-medium px-2 py-1 rounded-full bg-green-50 text-green-700">Completed</span>
+                                {/* Dynamic Badge Color */}
+                                <span className={`text-xs font-medium px-2 py-1 rounded-full ${getStatusColor(activity.status)}`}>
+                                    {activity.status}
+                                </span>
                             </div>
                         ))}
                     </div>
